@@ -1,0 +1,46 @@
+{
+  "name": "vizmo",
+  "version": "1.0.0",
+  "description": "Uma ferramenta moderna e interativa para criação de animações com Anime.js",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "animation",
+    "anime.js",
+    "javascript",
+    "css",
+    "html",
+    "interactive",
+    "motion",
+    "design",
+    "ui",
+    "ux"
+  ],
+  "author": "Vizmo Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/vizmo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/vizmo/issues"
+  },
+  "homepage": "https://github.com/yourusername/vizmo#readme",
+  "dependencies": {
+    "anime.js": "^3.2.1",
+    "jquery": "^3.6.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 

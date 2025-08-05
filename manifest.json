@@ -1,0 +1,27 @@
+{
+    "name": "Vizmo - Animation Creator",
+    "short_name": "Vizmo",
+    "description": "Criador de animações moderno e interativo",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0a0a",
+    "theme_color": "#00ff88",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "img/V__1_-removebg-preview (1).png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "img/V__1_-removebg-preview (1).png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["productivity", "utilities"],
+    "lang": "pt-BR",
+    "dir": "ltr"
+} 

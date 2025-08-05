@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vizmo Demo - Exemplos de Uso</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .demo-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-section h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .demo-section h2 i {
+            color: #00ff88;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .demo-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-element {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #000;
+            margin: 0 auto 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .demo-element:hover {
+            transform: scale(1.05);
+        }
+
+        .demo-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-btn {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .multiple-demo {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .multiple-element {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .code-example {
+            background: #1a1a1a;
+            color: #00ff88;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Voltar ao Vizmo
+        </a>
+
+        <div class="header">
+            <h1>Vizmo Demo</h1>
+            <p>Exemplos práticos de animações criadas com o Vizmo</p>
+        </div>
+
+        <div class="demo-section">
+            <h2><i class="fas fa-play"></i> Animações Básicas</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <div class="demo-element" id="bounce-demo">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="demo-title">Bounce</div>
+                    <div class="demo-description">Animação elástica vertical</div>
+                    <button class="demo-btn" onclick="animateBounce()">
+                        <i class="fas fa-play"></i> Animar
+                    </button>
+                </div>
+
+                <div class="demo-item">
+                    <div class="demo-element" id="fade-demo">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="demo-title">Fade</div>
+                    <div class="demo-description">Transição de opacidade</div>
+                    <button class="demo-btn" onclick="animateFade()">
+                        <i class="fas fa-play"></i> Animar
+                    </button>
+                </div>
+
+                <div class="demo-item">
+                    <div class="demo-element" id="slide-demo">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="demo-title">Slide</div>
+                    <div class="demo-description">Movimento horizontal suave</div>
+                    <button class="demo-btn" onclick="animateSlide()">
+                        <i class="fas fa-play"></i> Animar
+                    </button>
+                </div>
+
+                <div class="demo-item">
+                    <div class="demo-element" id="scale-demo">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                    <div class="demo-title">Scale</div>
+                    <div class="demo-description">Escala elástica</div>
+                    <button class="demo-btn" onclick="animateScale()">
+                        <i class="fas fa-play"></i> Animar
+                    </button>
+                </div>
+
+                <div class="demo-item">
+                    <div class="demo-element" id="rotate-demo">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <div class="demo-title">Rotate</div>
+                    <div class="demo-description">Rotação completa</div>
+                    <button class="demo-btn" onclick="animateRotate()">
+                        <i class="fas fa-play"></i> Animar
+                    </button>
+                </div>
+
+                <div class="demo-item">
+                    <div class="demo-element" id="elastic-demo">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <div class="demo-title">Elastic</div>
+                    <div class="demo-description">Movimento elástico</div>
+                    <button class="demo-btn" onclick="animateElastic()">
+                        <i class="fas fa-play"></i> Animar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2><i class="fas fa-layer-group"></i> Animações Múltiplas</h2>
+            <div class="demo-item">
+                <div class="multiple-demo" id="multiple-demo">
+                    <div class="multiple-element"><i class="fas fa-star"></i></div>
+                    <div class="multiple-element"><i class="fas fa-star"></i></div>
+                    <div class="multiple-element"><i class="fas fa-star"></i></div>
+                    <div class="multiple-element"><i class="fas fa-star"></i></div>
+                    <div class="multiple-element"><i class="fas fa-star"></i></div>
+                </div>
+                <div class="demo-title">Stagger Animation</div>
+                <div class="demo-description">Elementos animados em sequência</div>
+                <button class="demo-btn" onclick="animateMultiple()">
+                    <i class="fas fa-play"></i> Animar Múltiplos
+                </button>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2><i class="fas fa-code"></i> Exemplos de Código</h2>
+            <div class="code-example">
+// Exemplo de animação básica
+const bounceAnimation = anime({
+    targets: '#bounce-demo',
+    translateY: [0, -100],
+    duration: 1200,
+    easing: 'easeInOutElastic',
+    direction: 'normal',
+    autoplay: false
+});
+
+// Exemplo de animação múltipla
+const multipleAnimation = anime({
+    targets: '.multiple-element',
+    translateX: [0, 150],
+    duration: 1000,
+    delay: anime.stagger(100),
+    easing: 'easeInOutCubic',
+    direction: 'normal',
+    autoplay: false
+});
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        // Funções de animação
+        function animateBounce() {
+            anime({
+                targets: '#bounce-demo',
+                translateY: [0, -100],
+                duration: 1200,
+                easing: 'easeInOutElastic',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        function animateFade() {
+            anime({
+                targets: '#fade-demo',
+                opacity: [1, 0],
+                duration: 800,
+                easing: 'easeInOutQuad',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        function animateSlide() {
+            anime({
+                targets: '#slide-demo',
+                translateX: [0, 200],
+                duration: 1000,
+                easing: 'easeInOutCubic',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        function animateScale() {
+            anime({
+                targets: '#scale-demo',
+                scale: [1, 1.5],
+                duration: 1000,
+                easing: 'easeInOutElastic',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        function animateRotate() {
+            anime({
+                targets: '#rotate-demo',
+                rotate: [0, 360],
+                duration: 1200,
+                easing: 'easeInOutCubic',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        function animateElastic() {
+            anime({
+                targets: '#elastic-demo',
+                translateX: [0, 150],
+                duration: 1500,
+                easing: 'easeInOutElastic',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        function animateMultiple() {
+            anime({
+                targets: '.multiple-element',
+                translateX: [0, 150],
+                duration: 1000,
+                delay: anime.stagger(100),
+                easing: 'easeInOutCubic',
+                direction: 'normal',
+                autoplay: true
+            });
+        }
+
+        // Adicionar interatividade aos elementos
+        document.querySelectorAll('.demo-element').forEach(element => {
+            element.addEventListener('click', function() {
+                const id = this.id;
+                switch(id) {
+                    case 'bounce-demo':
+                        animateBounce();
+                        break;
+                    case 'fade-demo':
+                        animateFade();
+                        break;
+                    case 'slide-demo':
+                        animateSlide();
+                        break;
+                    case 'scale-demo':
+                        animateScale();
+                        break;
+                    case 'rotate-demo':
+                        animateRotate();
+                        break;
+                    case 'elastic-demo':
+                        animateElastic();
+                        break;
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

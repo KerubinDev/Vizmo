@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vizmo - Criador de Animações</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00ff88">
+    <meta name="description" content="Criador de animações moderno e interativo">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                                    <div class="logo">
+                        <img src="img/V__1_-removebg-preview (1).png" alt="Vizmo Logo" class="logo-img">
+                        <h1>Vizmo</h1>
+                    </div>
+                    
+                    <!-- Theme Selector -->
+                    <div class="theme-selector">
+                        <button class="theme-btn active" data-theme="dark">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="light">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="neon">
+                            <i class="fas fa-bolt"></i>
+                        </button>
+                        <button class="theme-btn system-theme" data-theme="system" title="Usar tema do sistema">
+                            <i class="fas fa-desktop"></i>
+                        </button>
+                    </div>
+                <nav class="nav">
+                    <a href="#" class="nav-link active">Dashboard</a>
+                    <a href="demo.html" class="nav-link">Demo</a>
+                    <a href="#" class="nav-link">Presets</a>
+                    <a href="#" class="nav-link">Documentação</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="dashboard">
+                <!-- Left Panel - Controls -->
+                <div class="control-panel">
+                    <div class="panel-section">
+                        <h3><i class="fas fa-sliders-h"></i> Configurações</h3>
+                        
+                        <!-- Animation Type -->
+                        <div class="form-group">
+                            <label for="animationType">Tipo de Animação</label>
+                            <select id="animationType" class="form-control">
+                                <option value="translateX">Movimento Horizontal</option>
+                                <option value="translateY">Movimento Vertical</option>
+                                <option value="scale">Escala</option>
+                                <option value="rotate">Rotação</option>
+                                <option value="opacity">Opacidade</option>
+                                <option value="backgroundColor">Cor de Fundo</option>
+                            </select>
+                        </div>
+
+                        <!-- Direction -->
+                        <div class="form-group">
+                            <label for="direction">Direção</label>
+                            <select id="direction" class="form-control">
+                                <option value="normal">Normal</option>
+                                <option value="reverse">Reverso</option>
+                                <option value="alternate">Alternado</option>
+                            </select>
+                        </div>
+
+                        <!-- Easing -->
+                        <div class="form-group">
+                            <label for="easing">Easing</label>
+                            <select id="easing" class="form-control">
+                                <option value="easeInOutQuad">easeInOutQuad</option>
+                                <option value="easeInQuad">easeInQuad</option>
+                                <option value="easeOutQuad">easeOutQuad</option>
+                                <option value="easeInOutCubic">easeInOutCubic</option>
+                                <option value="easeInCubic">easeInCubic</option>
+                                <option value="easeOutCubic">easeOutCubic</option>
+                                <option value="easeInOutElastic">easeInOutElastic</option>
+                                <option value="easeInElastic">easeInElastic</option>
+                                <option value="easeOutElastic">easeOutElastic</option>
+                                <option value="linear">linear</option>
+                            </select>
+                        </div>
+
+                        <!-- Duration -->
+                        <div class="form-group">
+                            <label for="duration">Duração (ms)</label>
+                            <input type="range" id="duration" min="100" max="3000" value="1000" class="slider">
+                            <span class="slider-value">1000ms</span>
+                        </div>
+
+                        <!-- Delay -->
+                        <div class="form-group">
+                            <label for="delay">Delay (ms)</label>
+                            <input type="range" id="delay" min="0" max="2000" value="0" class="slider">
+                            <span class="slider-value">0ms</span>
+                        </div>
+
+                        <!-- Values -->
+                        <div class="form-group">
+                            <label for="startValue">Valor Inicial</label>
+                            <input type="text" id="startValue" class="form-control" placeholder="0" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endValue">Valor Final</label>
+                            <input type="text" id="endValue" class="form-control" placeholder="100" value="100">
+                        </div>
+
+                        <!-- Color Picker for Background Color -->
+                        <div class="form-group color-picker-group" style="display: none;">
+                            <label for="startColor">Cor Inicial</label>
+                            <div class="color-input-group">
+                                <input type="color" id="startColor" class="color-picker" value="#00ff88">
+                                <input type="text" id="startColorText" class="form-control color-text" placeholder="#00ff88">
+                            </div>
+                        </div>
+
+                        <div class="form-group color-picker-group" style="display: none;">
+                            <label for="endColor">Cor Final</label>
+                            <div class="color-input-group">
+                                <input type="color" id="endColor" class="color-picker" value="#ff6b6b">
+                                <input type="text" id="endColorText" class="form-control color-text" placeholder="#ff6b6b">
+                            </div>
+                        </div>
+
+                        <!-- Animation Mode Selector -->
+                        <div class="animation-mode">
+                            <label>Modo de Animação:</label>
+                            <div class="mode-buttons">
+                                <button class="mode-btn active" data-mode="single">
+                                    <i class="fas fa-star"></i> Único
+                                </button>
+                                <button class="mode-btn" data-mode="multiple">
+                                    <i class="fas fa-layer-group"></i> Múltiplos
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Multiple Elements Settings -->
+                        <div class="multiple-settings" id="multipleSettings" style="display: none;">
+                            <div class="form-group">
+                                <label for="elementCount">Número de Elementos</label>
+                                <input type="range" id="elementCount" min="2" max="10" value="3" class="slider">
+                                <span class="slider-value">3</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="staggerDelay">Delay entre Elementos (ms)</label>
+                                <input type="range" id="staggerDelay" min="0" max="500" value="100" class="slider">
+                                <span class="slider-value">100ms</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button id="animateBtn" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Animar
+                            </button>
+                            <button id="resetBtn" class="btn btn-outline">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presets Section -->
+                    <div class="panel-section">
+                        <h3><i class="fas fa-bookmark"></i> Presets</h3>
+                        <div class="presets-grid" id="presetsGrid">
+                            <button class="preset-btn" data-preset="bounce">Bounce</button>
+                            <button class="preset-btn" data-preset="fade">Fade</button>
+                            <button class="preset-btn" data-preset="slide">Slide</button>
+                            <button class="preset-btn" data-preset="scale">Scale</button>
+                            <button class="preset-btn" data-preset="rotate">Rotate</button>
+                            <button class="preset-btn" data-preset="elastic">Elastic</button>
+                        </div>
+                        
+                        <!-- Custom Presets -->
+                        <div class="custom-presets" id="customPresets">
+                            <h4><i class="fas fa-user"></i> Meus Presets</h4>
+                            <div class="custom-presets-grid" id="customPresetsGrid">
+                                <!-- Custom presets will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Save Current Preset -->
+                        <div class="save-preset-section">
+                            <div class="form-group">
+                                <label for="presetName">Nome do Preset</label>
+                                <div class="save-preset-input">
+                                    <input type="text" id="presetName" class="form-control" placeholder="Meu Preset">
+                                    <button id="savePresetBtn" class="btn btn-outline">
+                                        <i class="fas fa-save"></i> Salvar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel - Preview -->
+                <div class="preview-panel">
+                    <div class="preview-container">
+                        <h3><i class="fas fa-eye"></i> Preview</h3>
+                        
+                        <!-- Animation Status Indicator -->
+                        <div class="animation-status" id="animationStatus">
+                            <i class="fas fa-circle"></i>
+                            <span id="statusText">Pronto</span>
+                        </div>
+                        
+                        <!-- Animation Timeline -->
+                        <div class="animation-timeline" id="animationTimeline">
+                            <div class="timeline-header">
+                                <h4><i class="fas fa-clock"></i> Timeline</h4>
+                                <div class="timeline-controls">
+                                    <button id="playPauseBtn" class="timeline-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button id="restartBtn" class="timeline-btn">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="timeline-progress">
+                                <div class="timeline-bar">
+                                    <div class="timeline-fill" id="timelineFill"></div>
+                                </div>
+                                <span class="timeline-time" id="timelineTime">0ms</span>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-area">
+                            <!-- Element Selector -->
+                            <div class="element-selector">
+                                <label for="elementType">Elemento:</label>
+                                <select id="elementType" class="form-control">
+                                    <option value="star">⭐ Estrela</option>
+                                    <option value="heart">❤️ Coração</option>
+                                    <option value="circle">🔵 Círculo</option>
+                                    <option value="square">⬜ Quadrado</option>
+                                    <option value="triangle">🔺 Triângulo</option>
+                                    <option value="text">📝 Texto</option>
+                                </select>
+                            </div>
+                            
+                            <div id="animatedElement" class="animated-element">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Code Output -->
+                <div class="code-panel">
+                    <div class="panel-section">
+                        <h3><i class="fas fa-code"></i> Código Gerado</h3>
+                        <div class="code-container">
+                            <pre id="codeOutput" class="code-output"></pre>
+                            <button id="copyCodeBtn" class="btn btn-outline">
+                                <i class="fas fa-copy"></i> Copiar Código
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Animation History -->
+                    <div class="panel-section">
+                        <h3><i class="fas fa-history"></i> Histórico</h3>
+                        <div class="history-list" id="historyList">
+                            <!-- History items will be loaded here -->
+                        </div>
+                        <button id="clearHistoryBtn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-trash"></i> Limpar Histórico
+                        </button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Vizmo. Criado com <i class="fas fa-heart"></i> e Anime.js</p>
+            <div class="shortcuts-info">
+                <span><kbd>Ctrl+Enter</kbd> Animar</span>
+                <span><kbd>Ctrl+R</kbd> Reset</span>
+                <span><kbd>Ctrl+S</kbd> Salvar</span>
+                <span><kbd>Space</kbd> Play/Pause</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html> 
